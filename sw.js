@@ -1,4 +1,4 @@
-const CACHE='quiet-hour-v9';const ASSETS=['./','./index.html','./style.css?v=9','./app.js?v=9','./manifest.webmanifest?v=7','./apple-touch-icon-v7.png','./icon-192.png?v=7','./icon-512.png?v=7'];
+const CACHE='quiet-hour-v10';const ASSETS=['./','./index.html','./style.css?v=10','./app.js?v=10','./manifest.webmanifest?v=7','./apple-touch-icon-v7.png','./icon-192.png?v=7','./icon-512.png?v=7'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('quiet-hour-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin)return;if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).catch(()=>caches.match('./index.html')));return}if(ASSETS.some(a=>new URL(a,self.registration.scope).href===u.href))e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))});
