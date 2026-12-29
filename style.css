@@ -48,3 +48,5 @@
 .hero .hero-forecast-label{position:relative;z-index:1;margin:13px 0 0;font-size:14px;font-weight:550;color:#ebe6f7}
 .hero .hero-forecast-label+h2{margin-top:5px}
 .hero .awake-clock{margin:13px 0 4px;flex-wrap:wrap}
+
+.logo{overflow:hidden;background:#401f60}.logo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
