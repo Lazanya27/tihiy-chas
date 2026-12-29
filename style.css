@@ -23,3 +23,13 @@
 .quick-main{font-size:20px;min-height:54px;padding:14px 12px}
 .quick-secondary{margin:9px 0 0;grid-template-columns:repeat(2,minmax(0,1fr))}
 .quick-secondary button{font-size:14px;padding:10px 7px;line-height:1.25}
+
+.current-state{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font-size:15px}
+.current-state-label{color:var(--sub)}
+.current-state-label strong{color:var(--ink);font-weight:700}
+.current-state[data-state="awake"]{border-color:#d7e8dc;background:#eff8f2}
+.current-state[data-state="awake"] .current-state-label strong{color:#35685a}
+.current-state[data-state="sleep"]{border-color:#dad5ea;background:#ede9f7}
+.current-state[data-state="sleep"] .current-state-label strong{color:var(--accent-dark)}
+.current-state-time{color:var(--sub);white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+.change-label{display:block;color:var(--sub);font-size:13px;font-weight:600;margin:0 0 5px 2px}

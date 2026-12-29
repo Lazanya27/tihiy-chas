@@ -75,12 +75,15 @@ function dayEntries(key){const a=startDay(key),b=startDay(nextDay(key));return e
 function stat(icon,label,value,meta=''){return '<div class="stat"><span class="stat-icon">'+icon+'</span><small>'+label+'</small><div class="value">'+value+'</div><small>'+meta+'</small></div>'}
 function chosenSleepType(){if(selectedSleepType)return selectedSleepType;const hour=new Date(now()).getHours();return hour>=20||hour<6?'night':'day'}
 function quickActions(a,w){
- if(a)return '<section class="quick-actions" aria-label="Запись сна"><button class="primary full quick-main" data-action="stop">☀ Проснулся</button><div class="actions quick-secondary"><button class="secondary" data-edit="'+esc(a.id)+'">Исправить время</button><button class="secondary" data-action="add">+ Запись</button></div></section>';
- const type=chosenSleepType(),awake=w>0&&now()-w<8*H;
+ const awake=w>0&&now()-w<8*H,stateLabel=a?'спит':awake?'бодрствует':'не отмечено',kind=a?'sleep':awake?'awake':'unknown',since=a?a.start:awake?w:0;
+ const status='<div class="current-state" data-state="'+kind+'"><span class="current-state-label">Сейчас: <strong>'+stateLabel+'</strong></span>'+(since?'<span class="current-state-time">с '+time(since)+'</span>':'')+'</div>';
+ const changeLabel='<span class="change-label">'+(a||awake?'Изменить на:':'Отметить:')+'</span>';
+ if(a)return '<section class="quick-actions" aria-label="Запись сна">'+status+changeLabel+'<button class="primary full quick-main" data-action="stop">☀ Проснулся</button><div class="actions quick-secondary"><button class="secondary" data-edit="'+esc(a.id)+'">Исправить время</button><button class="secondary" data-action="add">+ Запись</button></div></section>';
+ const type=chosenSleepType();
  const options='<div class="sleep-type" role="group" aria-label="Тип следующего сна"><button type="button" class="type-choice" aria-pressed="'+(type==='day')+'" data-action="choose-day">☁ Дневной сон</button><button type="button" class="type-choice" aria-pressed="'+(type==='night')+'" data-action="choose-night">☾ Ночной сон</button></div>';
- const start='<button class="primary full quick-main" data-action="start-selected">'+(type==='day'?'☁':'☾')+' Заснул</button>';
- const other=awake?'<button class="secondary" data-action="wake">Пробуждение…</button>':'<button class="secondary" data-action="start-selected">'+(type==='day'?'☁':'☾')+' Заснул</button>';
- return '<section class="quick-actions" aria-label="Запись сна">'+options+(awake?start:'<button class="primary full quick-main" data-action="quick-wake">☀ Проснулся</button>')+'<div class="actions quick-secondary">'+other+'<button class="secondary" data-action="add">+ Запись</button></div></section>'
+ const start='<button class="primary full quick-main" data-action="start-selected">'+(type==='day'?'☁':'☾')+' Уснул</button>';
+ const other=awake?'<button class="secondary" data-action="wake">Пробуждение…</button>':'<button class="secondary" data-action="start-selected">'+(type==='day'?'☁':'☾')+' Уснул</button>';
+ return '<section class="quick-actions" aria-label="Запись сна">'+status+options+changeLabel+(awake?start:'<button class="primary full quick-main" data-action="quick-wake">☀ Проснулся</button>')+'<div class="actions quick-secondary">'+other+'<button class="secondary" data-action="add">+ Запись</button></div></section>'
 }
 function today(){const w=wake(),a=active(),f=forecast(),key=dateKey(now()),sum=daySummary(key),t=norm(),profile=state.profile.name||'Малыш',d=summarize(now()-D,now());let title,lead,meta,progress='';
  if(a){title=duration(now()-a.start);lead='Малыш спит';meta=(a.type==='day'?'Дневной сон':'Ночной сон')+' · с '+time(a.start)}
