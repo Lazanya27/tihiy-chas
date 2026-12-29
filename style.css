@@ -50,3 +50,13 @@
 .hero .awake-clock{margin:13px 0 4px;flex-wrap:wrap}
 
 .logo{overflow:hidden;background:#401f60}.logo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+
+/* Weight history is distinct from adding a new measurement. */
+.weight-summary{display:block;cursor:default}
+.weight-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.weight-actions button{min-width:0;padding:10px 6px;font-size:14px;min-height:44px;line-height:1.3}
+.weight-heading{flex-wrap:wrap}
+.weight-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;padding:12px 0}
+.weight-row-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.weight-row-actions button{font-size:14px;min-height:44px;padding:8px 6px}
+#weightHistoryList{margin-top:9px}
