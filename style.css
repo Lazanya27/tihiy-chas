@@ -14,3 +14,12 @@
 .storage-summary[data-state="error"] .storage-symbol{background:#f5d6dc;color:#963746}
 .storage-summary[data-state="working"],.cloud-badge[data-state="working"]{background:#f0edf8;border-color:#dfd7f0;color:#5a507a}
 .storage-settings{margin:0 0 14px}
+
+/* One tap for each sleep transition; explicit day/night selection. */
+.quick-actions{margin:0 0 15px}
+.sleep-type{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border:1px solid var(--line);border-radius:16px;background:#eeebf6;margin:0 0 10px}
+.type-choice{border:1px solid transparent;border-radius:12px;background:transparent;color:var(--sub);padding:10px 6px;min-height:44px;font-size:14px;font-weight:650;line-height:1.2}
+.type-choice[aria-pressed="true"]{background:var(--paper);color:var(--accent-dark);border-color:#d9d2e9;box-shadow:0 2px 6px #5d508e14}
+.quick-main{font-size:20px;min-height:54px;padding:14px 12px}
+.quick-secondary{margin:9px 0 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.quick-secondary button{font-size:14px;padding:10px 7px;line-height:1.25}
